@@ -3,17 +3,17 @@ ids = {}
 ids_and_count = {}
 function main()
     -- Read each line
-    local count = 0
     for id in f:lines() do
         local found, idx = checkIdExists(ids, id)
         if found then
-            table.insert(ids, idx, {id, count})
+            ids[idx].count = ids[idx].count + 1
+            table.insert(ids, idx, {id=id,count=count})
         else  
-            table.insert(ids, {id, count})
+            table.insert(ids, {id=id,count=count})
         end
     end
-    for i, v in pairs(ids) do
-        print(i, v)
+    for i, v in ipairs(ids) do
+        print(i, v.count)
     end
 end
 
