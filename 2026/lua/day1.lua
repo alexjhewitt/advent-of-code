@@ -1,32 +1,31 @@
-f = io.open("input.txt", "r")
-ids = {}
-ids_and_count = {}
 function main()
+
+    local f = io.open("input.txt", "r")
+    local ids = {}
     -- Read each line
     for id in f:lines() do
-        local found, idx = checkIdExists(ids, id)
+        local found, idx = CheckIdExists(ids, id)
         if found then
             ids[idx].count = ids[idx].count + 1
-            table.insert(ids, idx, {id=id,count=count})
         else  
-            table.insert(ids, {id=id,count=count})
+            table.insert(ids, {id=id,count=1})
         end
     end
-    for i, v in ipairs(ids) do
-        print(i, v.count)
+    table.sort(ids, function (a,b) return a.count > b.count end)
+
+    for i=1, 3 do
+        local t = ids[i]
+        print(t.id .. " " .. t.count)
     end
 end
 
-function checkIdExists(table, idToFind) 
+function CheckIdExists(table, idToFind) 
     for i, id_and_count in pairs(table) do
-
-        if id_and_count.id ~= nil then
-            print(id_and_count.id .. id_and_count.count)
-        end
-        if idToFind == id_and_count.id then
+        if id_and_count ~= nil and idToFind == id_and_count.id then
             return true, i
         end
     end
     return false, -1
 end
+
 main()
