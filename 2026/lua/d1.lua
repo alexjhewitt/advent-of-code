@@ -1,6 +1,6 @@
 function main()
 
-    local f = io.open("input.txt", "r")
+    local f = io.open("d1.txt", "r")
     local ids = {}
     if f == nil then
        return 
