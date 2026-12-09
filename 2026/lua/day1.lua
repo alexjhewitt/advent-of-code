@@ -1,30 +1,31 @@
-ids = {} -- {id: count}
-function count_ids()
-  for id in io.lines("day1.txt") do
-    if table_contains(ids, id) then
-      ids[id] = ids[id] + 1
-    else
-      ids.id = id
+function main()
+
+    local f = io.open("input.txt", "r")
+    local ids = {}
+    -- Read each line
+    for id in f:lines() do
+        local found, idx = CheckIdExists(ids, id)
+        if found then
+            ids[idx].count = ids[idx].count + 1
+        else  
+            table.insert(ids, {id=id,count=1})
+        end
     end
-  end
+    table.sort(ids, function (a,b) return a.count > b.count end)
+
+    for i=1, 3 do
+        local t = ids[i]
+        print(t.id .. " " .. t.count)
+    end
 end
 
--- true if found, false if not
-function table_contains(tbl, val)
-  for k, v in pairs(tbl) do
-    print(k, v)
-    if k == val then
-      return true
+function CheckIdExists(table, idToFind) 
+    for i, id_and_count in pairs(table) do
+        if id_and_count ~= nil and idToFind == id_and_count.id then
+            return true, i
+        end
     end
-  end
-  return false
+    return false, -1
 end
 
-count_ids()
-table.sort(ids, function(a, b)
-  print(a, b)
-  return true
-end)
--- for i, v in ipairs(ids) do
---   print(i, v)
--- end
+main()
