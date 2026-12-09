@@ -2,6 +2,10 @@ function main()
 
     local f = io.open("input.txt", "r")
     local ids = {}
+    if f == nil then
+       return 
+    end
+
     -- Read each line
     for id in f:lines() do
         local found, idx = CheckIdExists(ids, id)
@@ -13,9 +17,16 @@ function main()
     end
     table.sort(ids, function (a,b) return a.count > b.count end)
 
+    print("Most common:")
     for i=1, 3 do
         local t = ids[i]
-        print(t.id .. " " .. t.count)
+        print("\t - ID: " .. t.id .. " Count: " .. t.count)
+    end
+
+    print("Least common:")
+    for i=#ids - 2, #ids do
+        local t = ids[i]
+        print("\t - ID: " .. t.id .. " Count: " .. t.count)
     end
 end
 
