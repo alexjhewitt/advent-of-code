@@ -3,6 +3,9 @@ local split = require 'split'.split
 
 function Main()
     local f = io.open("d2.txt", "r")
+    local path = {r="r", o="o", y="y", g="g", b="b", v="v"}
+    local current_postion = "r"
+    local distance_traveled = 0
 
     if f == nil then
        return
@@ -10,19 +13,21 @@ function Main()
 
     local chars = {}
     -- Read each line
-    for path in f:lines() do
-        chars = split(path, "")
+    for program in f:lines() do
+        chars = split(program, "")
     end
-    for _, c in pairs(chars) do
-        print(c)
+
+    for _, next_target in pairs(chars) do
+        print(next_target)
+        local found = false
+        while not found do
+            -- modulo the 
+
+        end
+        -- while loop that starts at letter, then counts until it finds next letter
     end
 
 
 end
 
 Main()
--- [[
--- Current position = r
--- Next position = path
--- Calculate distance to next position always (roygbv) 
---]]
