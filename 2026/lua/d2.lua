@@ -18,19 +18,31 @@ function Main()
     end
 
     for _, next_target in pairs(chars) do
-        print(next_target)
-        local found = false
-        while not found and (current_position ~= next_target) do
-            current_position
-            print(path[next_target])
-            print(#path)
-        end
-        -- while loop that starts at letter, then counts until it finds next letter
-    end
-end
--- start at current position
--- loop through path 
--- while not found: add one to position and distance traveled, if found, break else loop to next
--- if at end of list, set index to 1
+        local current_pos_idx = getTargetIndex(path, current_position)
+        local next_pos_idx = getTargetIndex(path, next_target)
 
+        if current_pos_idx > next_pos_idx then
+            -- need to wrap table 
+            -- algorithm is length of table - (currposidx - targetposidx)
+            distance_traveled = distance_traveled + (#path - (current_pos_idx - next_pos_idx ))
+        else
+            distance_traveled = distance_traveled + (next_pos_idx - current_pos_idx)
+        end
+        -- set current to the next position
+        current_position = next_target
+    end
+    print("Distance traveled: " .. distance_traveled)
+end
+
+-- Return the index of a value in a table or -1 if not found
+function getTargetIndex(tbl, next_target)
+    -- index, target 
+    for i, _ in pairs(tbl) do
+        if tbl[i] == next_target then
+            return i
+        end
+    end
+    -- should *never* happen
+    return -1
+end
 Main()
