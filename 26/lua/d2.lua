@@ -17,12 +17,16 @@ function Main()
         chars = split(program, "")
     end
 
+    -- todo
+    -- below calculation into a function
+    -- then sort based on aoc sorting rules
+    -- recalculate distance traveled
     for _, next_target in pairs(chars) do
         local current_pos_idx = getTargetIndex(path, current_position)
         local next_pos_idx = getTargetIndex(path, next_target)
 
-        print("Current Position: " .. current_position .. " - Idx: " .. current_pos_idx)
-        print("Next Position: " .. next_target .. " - Idx: " .. next_pos_idx)
+        -- print("Current Position: " .. current_position .. " - Idx: " .. current_pos_idx)
+        -- print("Next Position: " .. next_target .. " - Idx: " .. next_pos_idx)
         if current_pos_idx > next_pos_idx then
             -- need to wrap table 
             -- algorithm is length of table - (currposidx - targetposidx)
@@ -33,7 +37,7 @@ function Main()
             -- travel a full loop equals the length
             distance_traveled = distance_traveled + #path
         end
-        print("Distance traveled: " .. distance_traveled)
+
         -- set current to the next position
         current_position = next_target
     end
